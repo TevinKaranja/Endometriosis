@@ -1,0 +1,14 @@
+/* EndoAware - style.css */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#fff5f8;color:#1c1c1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #f4c0d1;padding:1rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.dot{width:10px;height:10px;border-radius:50%;background:#d4537e;flex-shrink:0}
+header span{font-weight:600;font-size:16px;color:#993556}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:5px 12px;border-radius:8px;font-size:13px;font-weight:500;color:#993556;text-decoration:none;background:#fbeaf0;border:1px solid #f4c0d1;cursor:pointer}
+nav a:hover,nav a.on{background:#d4537e;color:#fff;border-color:#d4537e}
+section{display:none;max-width:860px;margin:0 auto;padding:2.5rem 1.5rem}
+section.on{display:block}
+h1{font-size:32px;font-weight:700;color:#72243e;margin-bottom:.5rem}
+h2{font-size:20px;font-weight:600;color:#1c1c1a;margin:2rem 0 .75rem}
+p{color:#5f5e5a;margin-bottom:1rem}
