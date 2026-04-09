@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endometriosis Awareness</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#fff5f8;color:#1c1c1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #f4c0d1;padding:1rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.dot{width:10px;height:10px;border-radius:50%;background:#d4537e;flex-shrink:0}
+header span{font-weight:600;font-size:16px;color:#993556}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:5px 12px;border-radius:8px;font-size:13px;font-weight:500;color:#993556;text-decoration:none;background:#fbeaf0;border:1px solid #f4c0d1;cursor:pointer}
+nav a:hover,nav a.on{background:#d4537e;color:#fff;border-color:#d4537e}
+section{display:none;max-width:860px;margin:0 auto;padding:2.5rem 1.5rem}
+section.on{display:block}
+h1{font-size:32px;font-weight:700;color:#72243e;margin-bottom:.5rem}
+h2{font-size:20px;font-weight:600;color:#1c1c1a;margin:2rem 0 .75rem}
+p{color:#5f5e5a;margin-bottom:1rem}
+.hero{background:#fbeaf0;border:1px solid #f4c0d1;border-radius:16px;padding:2rem;margin-bottom:2rem}
+.hero p{color:#993556;margin-bottom:1.5rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:2rem}
+.stat{background:#fff;border:1px solid #f4c0d1;border-radius:12px;padding:1rem;text-align:center}
+.stat b{display:block;font-size:22px;color:#d4537e}
+.stat small{font-size:12px;color:#888}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:2rem}
+.card{background:#fff;border:1px solid #e2dfd8;border-radius:12px;padding:1.25rem}
+.card h3{font-size:14px;font-weight:600;margin-bottom:.25rem}
+.card p{font-size:13px;margin:0}
+.myth{background:#fff;border:1px solid #e2dfd8;border-radius:12px;padding:1.25rem;margin-bottom:10px}
+.myth h3{font-size:14px;font-weight:600;margin:.3rem 0 .6rem}
+.myth p{font-size:13px;margin:.3rem 0 0}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.6px;padding:2px 8px;border-radius:4px}
+.t-myth{background:#fcebeb;color:#a32d2d}
+.t-fact{background:#eaf3de;color:#3b6d11}
+.checker li{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid #e2dfd8;background:#fff;cursor:pointer;font-size:14px;color:#5f5e5a;margin-bottom:8px;user-select:none}
+.checker li:hover{background:#fbeaf0;border-color:#f4c0d1}
+.checker li.on{background:#fbeaf0;border-color:#d4537e;color:#72243e}
+.box{width:16px;height:16px;border-radius:4px;border:2px solid #ccc;flex-shrink:0;display:grid;place-items:center}
+li.on .box{background:#d4537e;border-color:#d4537e;color:#fff;font-size:10px;font-weight:700}
+.result{padding:1rem 1.25rem;border-radius:10px;border:1px solid;margin-top:1rem;display:none;font-size:14px}
+.result h3{font-size:15px;font-weight:600;margin-bottom:.25rem}
+.r-low{background:#eaf3de;color:#3b6d11;border-color:#c0dd97}
+.r-mid{background:#faeeda;color:#854f0b;border-color:#fac775}
+.r-hi{background:#fbeaf0;color:#993556;border-color:#f4c0d1}
+.quiz-q{font-size:15px;font-weight:600;margin-bottom:1rem}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.opt{background:#fff;border:1px solid #e2dfd8;border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;text-align:left;color:#5f5e5a}
+.opt:hover{border-color:#d4537e;color:#72243e;background:#fbeaf0}
+.opt.ok{background:#eaf3de;border-color:#639922;color:#3b6d11;cursor:default}
+.opt.no{background:#fcebeb;border-color:#e24b4a;color:#a32d2d;cursor:default}
+.pbar{height:6px;background:#f1efea;border-radius:10px;margin-bottom:1.5rem;overflow:hidden}
+.pfill{height:100%;background:#d4537e;border-radius:10px;transition:width .3s}
+.fb{font-size:13px;font-weight:500;min-height:18px;margin-bottom:.5rem}
+.score{text-align:center;padding:2rem 0}
+.score big{display:block;font-size:48px;font-weight:700;color:#d4537e}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.res-card{background:#fff;border:1px solid #e2dfd8;border-radius:12px;padding:1rem 1.25rem;text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px}
+.res-card:hover{border-color:#d4537e}
+.res-ico{width:40px;height:40px;border-radius:8px;background:#fbeaf0;color:#993556;font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.res-card h3{font-size:14px;font-weight:600;margin-bottom:2px}
+.res-card p{font-size:12px;color:#888;margin:0}
+btn,button.main{display:inline-block;background:#d4537e;color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:14px;font-weight:600;cursor:pointer;margin-top:.5rem}
+button.main:hover{background:#993556}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="dot"></div>
+  <span>EndoAware</span>
+  <nav>
+    <a class="on" onclick="go('home',this)">Overview</a>
+    <a onclick="go('check',this)">Symptom checker</a>
+    <a onclick="go('myths',this)">Myths &amp; facts</a>
+    <a onclick="go('quiz',this)">Quiz</a>
+    <a onclick="go('res',this)">Resources</a>
+  </nav>
+</header>
+
+<!-- OVERVIEW -->
+<section id="home" class="on">
+  <div class="hero">
+    <h1>Understanding endometriosis</h1>
+    <p>A chronic condition affecting millions — yet often misunderstood and under-diagnosed.</p>
+    <button class="main" onclick="go('check',document.querySelectorAll('nav a')[1])">Check your symptoms &rarr;</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>1 in 10</b><small>women of reproductive age affected</small></div>
+    <div class="stat"><b>190M+</b><small>people worldwide</small></div>
+    <div class="stat"><b>7–10 yrs</b><small>average time to diagnosis</small></div>
+    <div class="stat"><b>March</b><small>Awareness Month</small></div>
+  </div>
+
+  <h2>What is endometriosis?</h2>
+  <p>Endometriosis is a chronic disease where tissue similar to the uterine lining grows outside the uterus — on the ovaries, fallopian tubes, bowel, or bladder. This tissue responds to the menstrual cycle, building up and bleeding with no way to leave the body. The result is inflammation, scar tissue, and significant pain.</p>
+
+  <h2>Common symptoms</h2>
+  <div class="cards">
+    <div class="card"><h3>Severe pelvic pain</h3><p>Debilitating cramps during menstruation — often worsening over time.</p></div>
+    <div class="card"><h3>Painful intercourse</h3><p>Pain during or after sex (dyspareunia) is a hallmark symptom.</p></div>
+    <div class="card"><h3>Fertility challenges</h3><p>Up to 40% of those with infertility have endometriosis as a cause.</p></div>
+    <div class="card"><h3>Bowel &amp; bladder issues</h3><p>Bloating, painful urination, and bowel changes — especially during periods.</p></div>
+    <div class="card"><h3>Chronic fatigue</h3><p>Persistent exhaustion linked to ongoing inflammation.</p></div>
+    <div class="card"><h3>Heavy periods</h3><p>Unusually heavy or irregular bleeding, sometimes with large clots.</p></div>
+  </div>
+
+  <h2>The 4 stages</h2>
+  <div class="cards">
+    <div class="card" style="border-left:4px solid #c0dd97"><h3>Stage 1 — Minimal</h3><p>Small, superficial lesions. Minimal or no scar tissue.</p></div>
+    <div class="card" style="border-left:4px solid #fac775"><h3>Stage 2 — Mild</h3><p>Deeper implants and small adhesions around the tubes.</p></div>
+    <div class="card" style="border-left:4px solid #f4c0d1"><h3>Stage 3 — Moderate</h3><p>Deep implants, small ovarian cysts, and adhesions present.</p></div>
+    <div class="card" style="border-left:4px solid #f09595"><h3>Stage 4 — Severe</h3><p>Large cysts, dense adhesions, possible bowel or bladder involvement.</p></div>
+  </div>
+</section>
+
+<!-- SYMPTOM CHECKER -->
+<section id="check">
+  <h1>Symptom checker</h1>
+  <p>Select all the symptoms you experience regularly. This is not a medical diagnosis — if your result is moderate or high, please speak to a gynaecologist.</p>
+  <ul class="checker" id="ck">
+    <li data-w="3"><div class="box"></div> Severe menstrual cramps that interfere with daily life</li>
+    <li data-w="2"><div class="box"></div> Pelvic pain between periods</li>
+    <li data-w="2"><div class="box"></div> Pain during or after sexual intercourse</li>
+    <li data-w="2"><div class="box"></div> Painful urination or bowel movements during your period</li>
+    <li data-w="2"><div class="box"></div> Very heavy bleeding or passing large clots</li>
+    <li data-w="1"><div class="box"></div> Severe bloating ("endo belly")</li>
+    <li data-w="1"><div class="box"></div> Chronic fatigue not explained by other causes</li>
+    <li data-w="1"><div class="box"></div> Nausea or vomiting during your period</li>
+    <li data-w="1"><div class="box"></div> Difficulty conceiving</li>
+    <li data-w="1"><div class="box"></div> Lower back or leg pain around menstruation</li>
+  </ul>
+  <button class="main" onclick="runCheck()">Check my score</button>
+  <div class="result r-low" id="r-low"><h3>Low concern</h3><p>Your symptoms suggest lower likelihood, but any pain affecting your wellbeing is worth discussing with your doctor.</p></div>
+  <div class="result r-mid" id="r-mid"><h3>Moderate concern</h3><p>You're experiencing several associated symptoms. We recommend consulting a gynaecologist for proper evaluation.</p></div>
+  <div class="result r-hi"  id="r-hi" ><h3>High concern — please seek advice</h3><p>Your symptoms are consistent with how endometriosis presents. Please see a specialist. Visit the Resources tab for support organisations.</p></div>
+</section>
+
+<!-- MYTHS & FACTS -->
+<section id="myths">
+  <h1>Myths &amp; facts</h1>
+  <p>Misconceptions delay diagnosis and minimise suffering. Here's the truth.</p>
+
+  <div class="myth"><span class="tag t-myth">MYTH</span><h3>"Painful periods are normal — just push through it."</h3><span class="tag t-fact">FACT</span><p>Pain severe enough to disrupt daily life, require medication, or cause missed work is never normal and deserves investigation.</p></div>
+  <div class="myth"><span class="tag t-myth">MYTH</span><h3>"Getting pregnant will cure endometriosis."</h3><span class="tag t-fact">FACT</span><p>Pregnancy is not a cure — symptoms often return after childbirth. This advice also ignores those facing endometriosis-related infertility.</p></div>
+  <div class="myth"><span class="tag t-myth">MYTH</span><h3>"Only older women get endometriosis."</h3><span class="tag t-fact">FACT</span><p>Endometriosis can affect anyone who menstruates — including teenagers from their very first period.</p></div>
+  <div class="myth"><span class="tag t-myth">MYTH</span><h3>"A negative ultrasound means no endometriosis."</h3><span class="tag t-fact">FACT</span><p>Standard ultrasound misses most endometriosis. Laparoscopy is the gold-standard diagnostic method.</p></div>
+  <div class="myth"><span class="tag t-myth">MYTH</span><h3>"Endometriosis always causes infertility."</h3><span class="tag t-fact">FACT</span><p>Many people with endometriosis conceive naturally. Early treatment and specialist support improve outcomes significantly.</p></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h1>Test your knowledge</h1>
+  <p>Eight quick questions. See how much you know!</p>
+  <div class="pbar"><div class="pfill" id="pf" style="width:0%"></div></div>
+  <div id="qbox"></div>
+</section>
+
+<!-- RESOURCES -->
+<section id="res">
+  <h1>Support &amp; resources</h1>
+  <p>You don't have to navigate this alone.</p>
+  <div class="res-grid">
+    <a class="res-card" href="https://www.endometriosis-uk.org" target="_blank"><div class="res-ico">UK</div><div><h3>Endometriosis UK</h3><p>Helpline, specialist directory, peer support.</p></div></a>
+    <a class="res-card" href="https://www.endofound.org" target="_blank"><div class="res-ico">US</div><div><h3>Endometriosis Foundation of America</h3><p>Advocacy, research, and education.</p></div></a>
+    <a class="res-card" href="https://endometriosis.org" target="_blank"><div class="res-ico">&#127760;</div><div><h3>Endometriosis.org</h3><p>International patient education and resources.</p></div></a>
+    <a class="res-card" href="https://endometriosis.ca" target="_blank"><div class="res-ico">WES</div><div><h3>World Endometriosis Society</h3><p>Global clinical standards and research.</p></div></a>
+    <a class="res-card" href="https://nancysnookendo.com" target="_blank"><div class="res-ico">&#128218;</div><div><h3>Nancy's Nook</h3><p>Curated research and surgeon finder.</p></div></a>
+    <a class="res-card" href="https://www.who.int/news-room/fact-sheets/detail/endometriosis" target="_blank"><div class="res-ico">WHO</div><div><h3>WHO Fact Sheet</h3><p>Official global health information.</p></div></a>
+  </div>
+
+  <h2>Talking to your doctor</h2>
+  <p>You have the right to be heard. Try these:</p>
+  <div class="cards">
+    <div class="card"><p style="font-style:italic;font-size:13px">"My pain significantly affects my daily life — I'd like it formally evaluated."</p></div>
+    <div class="card"><p style="font-style:italic;font-size:13px">"I'd like a referral to a gynaecologist who specialises in endometriosis."</p></div>
+    <div class="card"><p style="font-style:italic;font-size:13px">"Please document my symptoms in my records, even without a diagnosis yet."</p></div>
+  </div>
+
+  <p style="font-size:13px;color:#aaa;margin-top:2rem">This site is for awareness and education only. It does not constitute medical advice. Always consult a qualified healthcare professional. &copy; EndoAware <?php echo date('Y'); ?></p>
+</section>
+
+<script>
+function go(id, el) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if (el) el.classList.add('on');
+  window.scrollTo(0, 0);
+  if (id === 'quiz' && !qs) startQuiz();
+}
+
+document.querySelectorAll('#ck li').forEach(li => {
+  li.addEventListener('click', () => {
+    li.classList.toggle('on');
+    li.querySelector('.box').textContent = li.classList.contains('on') ? '✓' : '';
+    ['r-low','r-mid','r-hi'].forEach(r => document.getElementById(r).style.display='none');
+  });
+});
+
+function runCheck() {
+  let score = 0;
+  document.querySelectorAll('#ck li').forEach(li => {
+    if (li.classList.contains('on')) score += parseInt(li.dataset.w);
+  });
+  ['r-low','r-mid','r-hi'].forEach(r => document.getElementById(r).style.display='none');
+  const id = score <= 2 ? 'r-low' : score <= 6 ? 'r-mid' : 'r-hi';
+  document.getElementById(id).style.display = 'block';
+}
+
+const qs = false, Q = [
+  {q:'What fraction of women of reproductive age have endometriosis?',o:['1 in 100','1 in 10','1 in 4','1 in 50'],a:1},
+  {q:'What is the gold-standard method to diagnose endometriosis?',o:['Blood test','MRI scan','Laparoscopy','Standard ultrasound'],a:2},
+  {q:'How long is the average delay to diagnosis from symptom onset?',o:['6 months','1–2 years','7–10 years','Under a year'],a:2},
+  {q:'Which is NOT a typical symptom of endometriosis?',o:['Painful periods','Chronic fatigue','Chest pain on exercise','Painful intercourse'],a:2},
+  {q:'Which month is Endometriosis Awareness Month?',o:['January','October','March','June'],a:2},
+  {q:'Can endometriosis start in adolescence?',o:['Yes — even from the first period','No — only after age 18'],a:0},
+  {q:'What share of people with infertility have endometriosis as a factor?',o:['5–10%','30–40%','60–70%','Over 80%'],a:1},
+  {q:'What does "endo belly" refer to?',o:['Weight gain from hormones','Severe abdominal bloating','Scar tissue at the navel','Another name for endometrioma'],a:1},
+];
+let qi=0, sc=0, done=false;
+
+function startQuiz(){
+  qi=0; sc=0; done=false; renderQ();
+}
+function renderQ(){
+  document.getElementById('pf').style.width=Math.round(qi/Q.length*100)+'%';
+  if(qi>=Q.length){
+    const msg = sc>=7?'Excellent awareness!':sc>=5?'Good effort — explore the Myths section to fill any gaps.':'Keep learning — every bit of awareness matters.';
+    document.getElementById('qbox').innerHTML=`<div class="score"><big>${sc}/${Q.length}</big><p>${msg}</p><button class="main" onclick="qi=0;sc=0;renderQ()">Try again</button></div>`;
+    return;
+  }
+  const q=Q[qi];
+  document.getElementById('qbox').innerHTML=`
+    <div class="quiz-q">${qi+1}. ${q.q}</div>
+    <div class="quiz-opts">${q.o.map((o,i)=>`<button class="opt" onclick="ans(this,${i})">${o}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div>`;
+}
+function ans(btn,idx){
+  if(done) return; done=true;
+  const q=Q[qi];
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.a) b.classList.add('ok');
+    else if(i===idx) b.classList.add('no');
+  });
+  const fb=document.getElementById('fb');
+  if(idx===q.a){sc++;fb.style.color='#3b6d11';fb.textContent='Correct!';}
+  else{fb.style.color='#a32d2d';fb.textContent='Not quite — correct answer highlighted.';}
+  setTimeout(()=>{qi++;done=false;renderQ();},1700);
+}
+</script>
+</body>
+</html>
